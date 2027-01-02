@@ -1,0 +1,76 @@
+import atexit
+
+import cv2
+import streamlit as st
+
+from dashboard.perf import PANEL_REFRESH_S
+from neurofusion.vision import DetectionConfig, InferenceEngine, ModelHolder, PersonDetector
+
+
+@st.cache_resource(show_spinner=False)
+def get_detection(_manager, user_id):
+    """One model and one worker per server process."""
+    warning = None
+    try:
+        config = DetectionConfig.from_env()
+    except ValueError as exc:
+        config, warning = DetectionConfig(), f"Detection configuration problem: {exc}. Using defaults."
+    holder = ModelHolder(config)
+    engine = InferenceEngine(PersonDetector(holder), _manager.get_latest_frame)
+    atexit.register(engine.stop)
+    return holder, engine, warning
+
+
+def _live(engine, show_image=True):
+    if engine.error:
+        st.error(engine.error)
+    if engine.detector_warning:
+        st.warning(f"Tracking: {engine.detector_warning}. People are still detected; run `pip install lap` and restart for full tracking.")
+    if not engine.is_running:
+        st.info("Detection is stopped.")
+        return
+    latest = engine.latest()
+    if latest is None:
+        st.info("Waiting for camera frames. Connect a camera above.")
+        return
+    image, result = latest
+    count, total, ms, fps = st.columns(4)
+    total.metric("Unique IDs", engine.unique_count)
+    count.metric("Persons", result.person_count)
+    ms.metric("Inference", f"{result.inference_ms:.0f} ms")
+    fps.metric("Processing FPS", f"{engine.fps:.1f}")
+    st.caption(f"Tracker: {engine.tracker_mode}")
+    if show_image:
+        st.image(cv2.cvtColor(image, cv2.COLOR_BGR2RGB), output_format="JPEG")
+    if result.detections:
+        st.table([{"Person": i, "Track ID": "-" if d.track_id is None else str(d.track_id), "Confidence": f"{d.confidence:.2f}", "Box": f"{d.x1}, {d.y1}, {d.x2}, {d.y2}"}
+                  for i, d in enumerate(result.detections, 1)])
+
+
+def render_detection(manager, show_image=True):
+    st.subheader("Module 2 - Vision Processing")
+    st.caption("YOLO · Person Detection · Tracking")
+    holder, engine, warning = get_detection(manager, st.session_state.get("auth_user_id", "anonymous"))
+    cfg = holder.config
+    if warning:
+        st.warning(warning)
+    if not cfg.enabled:
+        st.info("Detection is disabled (NF_DET_ENABLED=false).")
+        return
+    st.caption(f"{cfg.model} | confidence {cfg.confidence} | size {cfg.image_size} | {cfg.device}")
+    init, start, stop = st.columns(3)
+    if init.button("Initialize AI model", disabled=holder.model is not None):
+        try:
+            with st.spinner("Loading model (first run downloads the weights)"):
+                holder.load()
+            st.rerun()
+        except RuntimeError as exc:
+            st.error(str(exc))
+    if start.button("Start detection", disabled=holder.model is None or engine.is_running):
+        engine.start()
+        st.rerun()
+    if stop.button("Stop detection", disabled=not engine.is_running):
+        engine.stop()
+        st.rerun()
+    st.write("Model: loaded" if holder.model is not None else "Model: not loaded")
+    st.fragment(run_every=PANEL_REFRESH_S if engine.is_running else None)(_live)(engine, show_image)

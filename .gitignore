@@ -1,0 +1,20 @@
+.env
+logs/
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+data/
+
+.streamlit/secrets.toml
+*.db
+*.db-wal
+*.db-shm
+.env.*
+!.env.example
+*.log
+.DS_Store
+.ruff_cache/
+
+# trained models and their metrics (train your own; see tools/train_four_class.py)
+models/

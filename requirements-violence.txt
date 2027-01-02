@@ -1,0 +1,6 @@
+# Optional trained VideoMAE violence classifier dependencies.
+# Install this file in addition to requirements.txt.
+torch>=2.2
+transformers>=4.45
+safetensors>=0.4
+Pillow>=10.0

@@ -1,0 +1,169 @@
+
+"""MJPEG live video stream.
+
+Uses a fixed camera ID for each registered stream.
+Raw camera frames are delivered independently of AI inference.
+"""
+
+import os
+import secrets
+import threading
+import time
+from collections import OrderedDict
+
+import cv2
+
+_REG = OrderedDict()
+_EXP = {}
+_LOCK = threading.Lock()
+
+MAX_STREAMS = 50
+TOKEN_TTL_S = float(os.environ.get("NF_STREAM_TOKEN_TTL_S", 12 * 3600))
+BOUNDARY = b"frame"
+
+
+def register(manager, engine=None, camera_id=None):
+    """Register a stream for one selected camera."""
+
+    selected_id = camera_id or getattr(manager, "active_camera_id", None)
+
+    if selected_id is None:
+        raise ValueError("No active camera selected for the video stream.")
+
+    if not manager.cameras.has_camera(selected_id):
+        raise ValueError(f"Unknown camera ID: {selected_id}")
+
+    status = manager.get_camera_status(selected_id)
+
+    if status is None or not status.is_connected:
+        raise ValueError(f"Camera {selected_id} is not connected.")
+
+    token = secrets.token_urlsafe(24)
+    now = time.time()
+
+    with _LOCK:
+        expired = [
+            token_id for token_id, expiry in _EXP.items()
+            if expiry <= now
+        ]
+
+        for token_id in expired:
+            _REG.pop(token_id, None)
+            _EXP.pop(token_id, None)
+
+        _REG[token] = (manager, engine, selected_id)
+        _EXP[token] = now + TOKEN_TTL_S
+
+        while len(_REG) > MAX_STREAMS:
+            old_token, _ = _REG.popitem(last=False)
+            _EXP.pop(old_token, None)
+
+    return token
+
+
+def lookup(token):
+    """Return a registered stream if its token is valid."""
+
+    with _LOCK:
+        if _EXP.get(token, 0) <= time.time():
+            _REG.pop(token, None)
+            _EXP.pop(token, None)
+            return None
+
+        return _REG.get(token)
+
+
+def _pick_frame(manager, camera_id):
+    """Get the latest frame from the fixed camera."""
+
+    packet = manager.get_latest_frame(camera_id=camera_id)
+
+    if packet is None:
+        return None, None
+
+    age = time.time() - packet.timestamp
+
+    if age < -1.0 or age > 5.0:
+        return None, None
+
+    return packet.frame, (packet.sequence, packet.camera_id)
+
+
+def mjpeg(
+    entry,
+    fps=20.0,
+    max_width=960,
+    quality=75,
+    should_stop=lambda: False,
+):
+    """Generate an MJPEG stream."""
+
+    if len(entry) == 3:
+        manager, engine, camera_id = entry
+    else:
+        manager, engine = entry
+        camera_id = getattr(manager, "active_camera_id", None)
+
+    if camera_id is None:
+        return
+
+    period = 1.0 / max(float(fps), 1.0)
+    last_key = None
+
+    params = [
+        int(cv2.IMWRITE_JPEG_QUALITY),
+        int(quality),
+    ]
+
+    while not should_stop():
+        started = time.monotonic()
+
+        try:
+            frame, key = _pick_frame(manager, camera_id)
+
+            if frame is None or key == last_key:
+                time.sleep(0.02)
+                continue
+
+            last_key = key
+
+            if frame.shape[1] > max_width:
+                height = max(
+                    1,
+                    round(frame.shape[0] * max_width / frame.shape[1]),
+                )
+
+                frame = cv2.resize(
+                    frame,
+                    (max_width, height),
+                    interpolation=cv2.INTER_AREA,
+                )
+
+            success, buffer = cv2.imencode(
+                ".jpg",
+                frame,
+                params,
+            )
+
+            if not success:
+                time.sleep(0.02)
+                continue
+
+            data = buffer.tobytes()
+
+            yield (
+                b"--" + BOUNDARY + b"\r\n"
+                b"Content-Type: image/jpeg\r\n"
+                b"Content-Length: "
+                + str(len(data)).encode()
+                + b"\r\n\r\n"
+                + data
+                + b"\r\n"
+            )
+
+        except (cv2.error, ValueError, RuntimeError):
+            time.sleep(0.1)
+            continue
+
+        elapsed = time.monotonic() - started
+        time.sleep(max(0.0, period - elapsed))

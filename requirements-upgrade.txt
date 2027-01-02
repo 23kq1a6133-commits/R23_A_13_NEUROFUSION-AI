@@ -1,0 +1,8 @@
+# Optional dependencies; install only if needed.
+transformers>=4.44
+librosa>=0.10.2
+soundfile>=0.12
+scikit-learn>=1.5
+PyJWT>=2.9
+joblib>=1.4
+onnxruntime>=1.18

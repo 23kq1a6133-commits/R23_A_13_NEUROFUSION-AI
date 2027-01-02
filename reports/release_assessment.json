@@ -1,0 +1,161 @@
+{
+  "product": "NeuroFusion AI",
+  "version": "2.0.0",
+  "assessment_generated_at": "2026-12-24T05:42:49.550456+00:00",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "overall_notice": "This is a local readiness inventory, not a certification or AI accuracy benchmark.",
+  "checks": [
+    {
+      "area": "Python runtime",
+      "status": "SUPPORTED",
+      "detail": "Python 3.12 target runtime detected.",
+      "evidence": "3.12.10"
+    },
+    {
+      "area": "Python dependency: cv2",
+      "status": "PRESENT",
+      "detail": "Import package is discoverable in this Python environment.",
+      "evidence": "cv2"
+    },
+    {
+      "area": "Python dependency: numpy",
+      "status": "PRESENT",
+      "detail": "Import package is discoverable in this Python environment.",
+      "evidence": "numpy"
+    },
+    {
+      "area": "Python dependency: ultralytics",
+      "status": "PRESENT",
+      "detail": "Import package is discoverable in this Python environment.",
+      "evidence": "ultralytics"
+    },
+    {
+      "area": "Python dependency: torch",
+      "status": "PRESENT",
+      "detail": "Import package is discoverable in this Python environment.",
+      "evidence": "torch"
+    },
+    {
+      "area": "Python dependency: lap",
+      "status": "PRESENT",
+      "detail": "Import package is discoverable in this Python environment.",
+      "evidence": "lap"
+    },
+    {
+      "area": "Python dependency: streamlit",
+      "status": "PRESENT",
+      "detail": "Import package is discoverable in this Python environment.",
+      "evidence": "streamlit"
+    },
+    {
+      "area": "Python dependency: fastapi",
+      "status": "PRESENT",
+      "detail": "Import package is discoverable in this Python environment.",
+      "evidence": "fastapi"
+    },
+    {
+      "area": "Python dependency: uvicorn",
+      "status": "PRESENT",
+      "detail": "Import package is discoverable in this Python environment.",
+      "evidence": "uvicorn"
+    },
+    {
+      "area": "Bundled weights: yolo26n.pt",
+      "status": "PRESENT",
+      "detail": "Bundled model file for person detection.",
+      "evidence": "yolo26n.pt"
+    },
+    {
+      "area": "Bundled weights: yolo26n-pose.pt",
+      "status": "PRESENT",
+      "detail": "Bundled model file for pose estimation.",
+      "evidence": "yolo26n-pose.pt"
+    },
+    {
+      "area": "Custom violence/action model",
+      "status": "NOT PROVIDED",
+      "detail": "No custom-trained violence/action checkpoint is bundled or configured. Person/pose weights are not violence classifiers.",
+      "evidence": "NF_ACTION_MODEL_PATH / NF_ACTION_MODEL_ID"
+    },
+    {
+      "area": "Labelled violence dataset",
+      "status": "NOT PROVIDED",
+      "detail": "Only the CSV template is included; no labelled video dataset is bundled. Training and accuracy claims require consented labelled data.",
+      "evidence": "data\\violence\\labels_template.csv"
+    },
+    {
+      "area": "Android application package",
+      "status": "STARTER ONLY",
+      "detail": "Kotlin starter source only; no complete Gradle wrapper/project or signed APK is included.",
+      "evidence": "mobile-starter/"
+    },
+    {
+      "area": "Deployment packaging",
+      "status": "NOT PROVIDED",
+      "detail": "No production container/orchestration package is included; local Windows/Python setup is documented.",
+      "evidence": "Dockerfile / compose / k8s"
+    },
+    {
+      "area": "API exposure configuration",
+      "status": "LOCAL DEVELOPMENT POSTURE",
+      "detail": "API host is loopback and anonymous access is not explicitly enabled. Review runtime-generated key behaviour before use.",
+      "evidence": "NF_API_HOST=127.0.0.1; anonymous=False; API key configured=False"
+    },
+    {
+      "area": "Multi-camera orchestration",
+      "status": "NOT VALIDATED",
+      "detail": "Camera source abstractions exist, but simultaneous independent camera processing and cross-camera identity continuity require a dedicated hardware/integration test.",
+      "evidence": "camera_sources/"
+    },
+    {
+      "area": "Audio event recognition",
+      "status": "HEURISTIC / OPTIONAL MODEL",
+      "detail": "Built-in sound event logic is heuristic; an optional external model adapter is not a validated emergency detector.",
+      "evidence": "neurofusion/audio/"
+    },
+    {
+      "area": "Multimodal fusion",
+      "status": "IMPLEMENTED - NOT CALIBRATED",
+      "detail": "Fusion combines available evidence, but risk scores are not calibrated probabilities and thresholds require validation per camera/site.",
+      "evidence": "neurofusion/fusion/"
+    },
+    {
+      "area": "Specialist agents",
+      "status": "DETERMINISTIC ADVISORY",
+      "detail": "Six specialist evidence agents and a supervisor summarize supplied outputs; they are not autonomous LLM agents and do not prove incidents.",
+      "evidence": "neurofusion/agents/"
+    },
+    {
+      "area": "Real-world model accuracy",
+      "status": "NOT MEASURED",
+      "detail": "No representative held-out labelled test set is bundled; precision, recall, F1, false alerts/hour and latency must be measured locally.",
+      "evidence": "reports/ evaluation protocol"
+    },
+    {
+      "area": "Human review and privacy",
+      "status": "OPERATIONAL REQUIREMENT",
+      "detail": "Use visible notice, lawful basis, access restrictions, minimal retention, deletion, audit and human review for consequential alerts.",
+      "evidence": "FINAL_RELEASE_ASSESSMENT.md"
+    }
+  ],
+  "counts": {
+    "DETERMINISTIC ADVISORY": 1,
+    "HEURISTIC / OPTIONAL MODEL": 1,
+    "IMPLEMENTED - NOT CALIBRATED": 1,
+    "LOCAL DEVELOPMENT POSTURE": 1,
+    "NOT MEASURED": 1,
+    "NOT PROVIDED": 3,
+    "NOT VALIDATED": 1,
+    "OPERATIONAL REQUIREMENT": 1,
+    "PRESENT": 10,
+    "STARTER ONLY": 1,
+    "SUPPORTED": 1
+  },
+  "automated_tests": {
+    "returncode": 1,
+    "passed": false,
+    "stdout": "x1b[32m'monitor_from_env'\\x1b[0m from \\n\\x1b[32m'neurofusion.behaviour.action_recognition'\\x1b[0m \\n\\x1b[1m(\\x1b[0mC:\\\\Users\\\\uhasa\\\\Downloads\\\\NeuroFusion-AI_step3\\\\NeuroFusion-AI\\\\neurofusion\\\\behaviour\\\\acti\\non_recognition.py\\x1b[1m)\\x1b[0m\n_______________ test_audio_unavailable_does_not_break_dashboard _______________\n\napp = AppTest(\n    _script_path='C:\\\\Users\\\\uhasa\\\\Downloads\\\\NeuroFusion-AI_step3\\\\NeuroFusion-AI\\\\dashboard\\\\console.py',\n... SpecialBlock(\n            type='event'\n        ),\n        3: SpecialBlock(\n            type='bottom'\n        )\n    }\n)\n\n    def test_audio_unavailable_does_not_break_dashboard(app):\n        app.run()\n>       assert not app.exception\nE       assert not ElementList(_list=[Exception(message=\"cannot import name 'monitor_from_env' from 'neurofusion.behaviour.action_recogni...\\\\fusion_panel.py\", line 8, in <module>\\n    from neurofusion.behaviour.action_recognition import monitor_from_env'])])\nE        +  where ElementList(_list=[Exception(message=\"cannot import name 'monitor_from_env' from 'neurofusion.behaviour.action_recogni...\\\\fusion_panel.py\", line 8, in <module>\\n    from neurofusion.behaviour.action_recognition import monitor_from_env'])]) = AppTest(\\n    _script_path='C:\\\\Users\\\\uhasa\\\\Downloads\\\\NeuroFusion-AI_step3\\\\NeuroFusion-AI\\\\dashboard\\\\console.py',\\n... SpecialBlock(\\n            type='event'\\n        ),\\n        3: SpecialBlock(\\n            type='bottom'\\n        )\\n    }\\n).exception\n\ntests\\test_dashboard_smoke.py:55: AssertionError\n---------------------------- Captured stderr setup ----------------------------\n2026-12-24 11:13:04.683 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n----------------------------- Captured log setup ------------------------------\nWARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:542 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n---------------------------- Captured stdout call -----------------------------\n\\x1b[31m\\u2500\\u2500\\x1b[0m\\x1b[31m\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\x1b[0m\\x1b[31m \\x1b[0m\\x1b[1;31mTraceback \\x1b[0m\\x1b[1;2;31m(most recent call last)\\x1b[0m\\x1b[31m \\x1b[0m\\x1b[31m\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\x1b[0m\\x1b[31m\\u2500\\u2500\\x1b[0m\\n\\x1b[31m \\x1b[0m C:\\\\Users\\\\uhasa\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\Lib\\\\site-packages\\\\streamlit\\\\r \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m untime\\\\scriptrunner\\\\exec_code.py:136 in exec_func_with_error_handling                \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m                                                                                      \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m C:\\\\Users\\\\uhasa\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\Lib\\\\site-packages\\\\streamlit\\\\r \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m untime\\\\scriptrunner\\\\script_runner.py:951 in code_to_exec                             \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m                                                                                      \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m C:\\\\Users\\\\uhasa\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\Lib\\\\site-packages\\\\streamlit\\\\r \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m untime\\\\scriptrunner\\\\script_runner.py:183 in _mpa_v1                                  \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m                                                                                      \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m C:\\\\Users\\\\uhasa\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\Lib\\\\site-packages\\\\streamlit\\\\n \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m avigation\\\\page.py:574 in run                                                         \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m                                                                                      \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m C:\\\\Users\\\\uhasa\\\\Downloads\\\\NeuroFusion-AI_step3\\\\NeuroFusion-AI\\\\dashboard\\\\console.py:25 \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m in <module>                                                                          \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m                                                                                      \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m   \\x1b[2m 22 \\x1b[0m\\x1b[94mimport\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[4;96mstreamlit\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[94mas\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[4;96mst\\x1b[0m  \\x1b[2m# noqa: E402\\x1b[0m                                           \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m   \\x1b[2m 23 \\x1b[0m                                                                               \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m   \\x1b[2m 24 \\x1b[0m\\x1b[94mfrom\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[4;96mdashboard\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[94mimport\\x1b[0m styles  \\x1b[2m# noqa: E402\\x1b[0m                                     \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m \\x1b[31m> \\x1b[0m 25 \\x1b[1;4;94mfrom\\x1b[0m\\x1b[1;4;90m \\x1b[0m\\x1b[1;4;96mdashboard\\x1b[0m\\x1b[1;4;96m.\\x1b[0m\\x1b[1;4;96mauto\\x1b[0m\\x1b[1;4;90m \\x1b[0m\\x1b[1;4;94mimport\\x1b[0m\\x1b[1;4m autostart, risk_banner\\x1b[0m  \\x1b[2m# noqa: E402\\x1b[0m                \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m   \\x1b[2m 26 \\x1b[0m\\x1b[94mfrom\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[4;96mdashboard\\x1b[0m\\x1b[4;96m.\\x1b[0m\\x1b[4;96mbehaviour_panel\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[94mimport\\x1b[0m render_behaviour  \\x1b[2m# noqa: E402\\x1b[0m           \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m   \\x1b[2m 27 \\x1b[0m\\x1b[94mfrom\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[4;96mdashboard\\x1b[0m\\x1b[4;96m.\\x1b[0m\\x1b[4;96mcrowd_panel\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[94mimport\\x1b[0m render_crowd  \\x1b[2m# noqa: E402\\x1b[0m                   \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m   \\x1b[2m 28 \\x1b[0m\\x1b[94mfrom\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[4;96mdashboard\\x1b[0m\\x1b[4;96m.\\x1b[0m\\x1b[4;96mdetection_panel\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[94mimport\\x1b[0m render_detection  \\x1b[2m# noqa: E402\\x1b[0m           \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m                                                                                      \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m C:\\\\Users\\\\uhasa\\\\Downloads\\\\NeuroFusion-AI_step3\\\\NeuroFusion-AI\\\\dashboard\\\\auto.py:15 in \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m <module>                                                                             \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m                                                                                      \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m   \\x1b[2m 12 \\x1b[0m\\x1b[94mfrom\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[4;96mdashboard\\x1b[0m\\x1b[4;96m.\\x1b[0m\\x1b[4;96mbehaviour_panel\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[94mimport\\x1b[0m get_behaviour                            \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m   \\x1b[2m 13 \\x1b[0m\\x1b[94mfrom\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[4;96mdashboard\\x1b[0m\\x1b[4;96m.\\x1b[0m\\x1b[4;96mcrowd_panel\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[94mimport\\x1b[0m get_analytics                                \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m   \\x1b[2m 14 \\x1b[0m\\x1b[94mfrom\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[4;96mdashboard\\x1b[0m\\x1b[4;96m.\\x1b[0m\\x1b[4;96mdetection_panel\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[94mimport\\x1b[0m get_detection                            \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m \\x1b[31m> \\x1b[0m 15 \\x1b[1;4;94mfrom\\x1b[0m\\x1b[1;4;90m \\x1b[0m\\x1b[1;4;96mdashboard\\x1b[0m\\x1b[1;4;96m.\\x1b[0m\\x1b[1;4;96mfusion_panel\\x1b[0m\\x1b[1;4;90m \\x1b[0m\\x1b[1;4;94mimport\\x1b[0m\\x1b[1;4m get_fusion\\x1b[0m                                  \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m   \\x1b[2m 16 \\x1b[0m\\x1b[94mfrom\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[4;96mdashboard\\x1b[0m\\x1b[4;96m.\\x1b[0m\\x1b[4;96mperf\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[94mimport\\x1b[0m POSE_ASYNC                                          \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m   \\x1b[2m 17 \\x1b[0m\\x1b[94mfrom\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[4;96mdashboard\\x1b[0m\\x1b[4;96m.\\x1b[0m\\x1b[4;96mtracking_panel\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[94mimport\\x1b[0m get_tracker                               \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m   \\x1b[2m 18 \\x1b[0m\\x1b[94mfrom\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[4;96mneurofusion\\x1b[0m\\x1b[4;96m.\\x1b[0m\\x1b[4;96mbackend\\x1b[0m\\x1b[4;96m.\\x1b[0m\\x1b[4;96mcontext\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[94mimport\\x1b[0m CTX                                    \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m                                                                                      \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m C:\\\\Users\\\\uhasa\\\\Downloads\\\\NeuroFusion-AI_step3\\\\NeuroFusion-AI\\\\dashboard\\\\fusion_panel. \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m py:8 in <module>                                                                     \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m                                                                                      \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m   \\x1b[2m  5 \\x1b[0m\\x1b[94mfrom\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[4;96mdashboard\\x1b[0m\\x1b[4;96m.\\x1b[0m\\x1b[4;96mdetection_panel\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[94mimport\\x1b[0m get_detection                            \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m   \\x1b[2m  6 \\x1b[0m\\x1b[94mfrom\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[4;96mdashboard\\x1b[0m\\x1b[4;96m.\\x1b[0m\\x1b[4;96mperf\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[94mimport\\x1b[0m FUSION_REFRESH_S                                    \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m   \\x1b[2m  7 \\x1b[0m\\x1b[94mfrom\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[4;96mneurofusion\\x1b[0m\\x1b[4;96m.\\x1b[0m\\x1b[4;96maudio\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[94mimport\\x1b[0m AudioEventMonitor, classifier_from_env           \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m \\x1b[31m> \\x1b[0m  8 \\x1b[1;4;94mfrom\\x1b[0m\\x1b[1;4;90m \\x1b[0m\\x1b[1;4;96mneurofusion\\x1b[0m\\x1b[1;4;96m.\\x1b[0m\\x1b[1;4;96mbehaviour\\x1b[0m\\x1b[1;4;96m.\\x1b[0m\\x1b[1;4;96maction_recognition\\x1b[0m\\x1b[1;4;90m \\x1b[0m\\x1b[1;4;94mimport\\x1b[0m\\x1b[1;4m monitor_from_env\\x1b[0m          \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m   \\x1b[2m  9 \\x1b[0m\\x1b[94mfrom\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[4;96mneurofusion\\x1b[0m\\x1b[4;96m.\\x1b[0m\\x1b[4;96mbackend\\x1b[0m\\x1b[4;96m.\\x1b[0m\\x1b[4;96mcontext\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[94mimport\\x1b[0m CTX                                    \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m   \\x1b[2m 10 \\x1b[0m\\x1b[94mfrom\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[4;96mneurofusion\\x1b[0m\\x1b[4;96m.\\x1b[0m\\x1b[4;96mbackend\\x1b[0m\\x1b[4;96m.\\x1b[0m\\x1b[4;96mserver\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[94mimport\\x1b[0m start_embedded                          \\x1b[31m \\x1b[0m\\n\\x1b[31m \\x1b[0m   \\x1b[2m 11 \\x1b[0m\\x1b[94mfrom\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[4;96mneurofusion\\x1b[0m\\x1b[4;96m.\\x1b[0m\\x1b[4;96mfusion\\x1b[0m\\x1b[90m \\x1b[0m\\x1b[94mimport\\x1b[0m FusionConfig, FusionRunner                      \\x1b[31m \\x1b[0m\\n\\x1b[31m\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\x1b[0m\\n\\x1b[1;91mImportError: \\x1b[0mcannot import name \\x1b[32m'monitor_from_env'\\x1b[0m from \\n\\x1b[32m'neurofusion.behaviour.action_recognition'\\x1b[0m \\n\\x1b[1m(\\x1b[0mC:\\\\Users\\\\uhasa\\\\Downloads\\\\NeuroFusion-AI_step3\\\\NeuroFusion-AI\\\\neurofusion\\\\behaviour\\\\acti\\non_recognition.py\\x1b[1m)\\x1b[0m\n=========================== short test summary info ===========================\nFAILED tests/test_dashboard_smoke.py::test_dashboard_starts_without_exceptions\nFAILED tests/test_dashboard_smoke.py::test_invalid_url_shows_error_without_credentials\nFAILED tests/test_dashboard_smoke.py::test_connection_failure_is_shown_and_credentials_stay_hidden\nFAILED tests/test_dashboard_smoke.py::test_audio_unavailable_does_not_break_dashboard\n",
+    "stderr": ""
+  }
+}
